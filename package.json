@@ -1,0 +1,20 @@
+{
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.2.3",
+    "@types/node": "^22.20.7",
+    "hardhat": "^3.24.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "@account-abstraction/contracts": "0.6.0",
+    "@openzeppelin/contracts": "^4.9.6",
+    "@tokenbound/contracts": "^0.3.1-beta.1",
+    "erc6551": "0.3.1",
+    "openzeppelin-v5": "npm:@openzeppelin/contracts@5.5.0"
+  }
+}
