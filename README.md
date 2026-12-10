@@ -46,6 +46,44 @@ npm run deploy
 
 The script runs only on a simulated Hardhat network. It submits a wallet-signed purchase and a WebAuthn-signed purchase through the local EntryPoint and paymaster. It checks restricted transfers, authorized settlement, property wallet control, and an expired sale refund. The WebAuthn case uses a software-generated assertion.
 
+<<<<<<< HEAD
+## Deploy contracts individually
+
+Start a persistent local Hardhat chain with `npx hardhat node`. In another
+terminal, run each script with `npx hardhat run --network localhost scripts/contracts/<Contract>.ts`.
+Use the printed addresses as inputs for later scripts on the same network.
+
+| Contract | Environment variables |
+| --- | --- |
+| `LocalEntryPoint` | None. Use the compatible EntryPoint already deployed on a live network. |
+| `SamWalletRegistry` | None. Use the canonical ERC-6551 registry on a live network. |
+| `SamWallet` | None. Save the address as `WALLET_IMPLEMENTATION_ADDRESS`. |
+| `SamNFT` | `INITIAL_OWNER_ADDRESS` |
+| `SamCoin` | `INITIAL_OWNER_ADDRESS`, `INITIAL_SUPPLY_BASE_UNITS` |
+| `SamWalletFactory` | `REGISTRY_ADDRESS`, `WALLET_IMPLEMENTATION_ADDRESS`, `SAM_NFT_ADDRESS` |
+| `SamBuyerFactory` | `ENTRY_POINT_ADDRESS` |
+| `SamPropertyEscrow` | `SAM_COIN_ADDRESS`, `SAM_NFT_ADDRESS`, `WALLET_FACTORY_ADDRESS`, `BUYER_FACTORY_ADDRESS`, `SETTLEMENT_AGENT_ADDRESS` |
+| `SamPurchasePaymaster` | `ENTRY_POINT_ADDRESS`, `ESCROW_ADDRESS`, `SPONSOR_ADDRESS`, `MAX_SPONSORED_COST_WEI` |
+| `SamPasskey` | `PASSKEY_X`, `PASSKEY_Y`, `PASSKEY_RP_ID_HASH` as 32-byte hex values |
+| `SamBuyerAccount` | `ENTRY_POINT_ADDRESS`, `BUYER_SIGNER_ADDRESS`. This direct deployment is useful for testing. Create an escrow-eligible account via `SamBuyerFactory.createAccount`. |
+
+After deploying the escrow, run `scripts/contracts/configure-escrow.ts` via Hardhat
+with `SAM_NFT_ADDRESS` and `ESCROW_ADDRESS` set and the NFT owner as the deployer.
+Fund the paymaster by calling its payable `deposit()` before sponsoring purchases.
+
+Each deploy script verifies the successful creation receipt, deployed code
+presence, and the transaction's creation bytecode and constructor arguments
+against the local build. To repeat those checks without deploying again, set
+`VERIFY_DEPLOYMENT_TX` to the original transaction hash and rerun the same
+script with the same constructor inputs and network.
+
+For source verification on a supported explorer, configure the target network
+in Hardhat, set `ETHERSCAN_API_KEY`, and run the `hardhat verify` command printed by
+the deployment script. The command includes the fully qualified contract name and
+its constructor arguments.
+
+=======
+>>>>>>> 793cc7e8e48aa50304557371e7151672f4350733
 ## Integrating a buyer
 
 - Create the buyer account with a wallet address or with a `SamPasskey` deployed for the buyer's credential public key and SHA-256 RP ID hash. Accounts have a fixed signer.

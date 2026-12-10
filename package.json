@@ -1,6 +1,10 @@
 {
   "devDependencies": {
     "@nomicfoundation/hardhat-ethers": "^4.2.3",
+<<<<<<< HEAD
+    "@nomicfoundation/hardhat-verify": "^3.1.6",
+=======
+>>>>>>> 793cc7e8e48aa50304557371e7151672f4350733
     "@types/node": "^22.20.7",
     "hardhat": "^3.24.0",
     "typescript": "~6.0.3"
