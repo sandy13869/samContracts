@@ -1,6 +1,7 @@
-import { defineConfig } from "hardhat/config";
+import { configVariable, defineConfig } from "hardhat/config";
 import { definePlugin } from "hardhat/plugins";
 import hardhatEthers from "@nomicfoundation/hardhat-ethers";
+import hardhatVerify from "@nomicfoundation/hardhat-verify";
 
 const filterDependencyWarnings = definePlugin({
   id: "sam-filter-dependency-warnings",
@@ -24,7 +25,10 @@ const filterDependencyWarnings = definePlugin({
 });
 
 export default defineConfig({
-  plugins: [hardhatEthers, filterDependencyWarnings],
+  plugins: [hardhatEthers, hardhatVerify, filterDependencyWarnings],
+  verify: {
+    etherscan: { apiKey: configVariable("ETHERSCAN_API_KEY") },
+  },
   solidity: {
     version: "0.8.39",
     settings: {
